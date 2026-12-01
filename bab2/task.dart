@@ -14,7 +14,6 @@ class Task {
   });
 
   bool needsAttention() {
-    return !isDone &&
-        (priority == 'high' || remainingDays <= 1);
+    return !isDone && (priority == 'high' || remainingDays <= 1);
   }
-} 
+}
