@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
+
 void main() => runApp(const Step4App());
 
-/// Step 4 - UI interaktif: tombol SIMPAN mengubah data profil.
 class Step4App extends StatelessWidget {
   const Step4App({super.key});
 
@@ -10,9 +11,9 @@ class Step4App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Student Profile',
+      title: 'Student Life Assistant',
       theme: ThemeData(useMaterial3: true),
-      home: const StudentProfilePage(),
+      home: const HomeScreen(),
     );
   }
 }
