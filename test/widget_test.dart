@@ -3,8 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:student_life_assistant/main.dart';
 
 void main() {
-  testWidgets('Home menampilkan fitur utama Bab 4',
-      (tester) async {
+  testWidgets('Home menampilkan fitur utama Bab 4', (tester) async {
     await tester.pumpWidget(const Step4App());
     expect(find.text('Student Life Assistant'), findsOneWidget);
     expect(find.text('Tugas'), findsOneWidget);
@@ -32,8 +31,9 @@ void main() {
     expect(find.byType(GridView), findsOneWidget);
   });
 
-  testWidgets('Push ke Detail Tugas membawa data yang benar, lalu pop',
-      (tester) async {
+  testWidgets('Push ke Detail Tugas membawa data yang benar, lalu pop', (
+    tester,
+  ) async {
     await tester.pumpWidget(const Step4App());
 
     // Home -> Tugas

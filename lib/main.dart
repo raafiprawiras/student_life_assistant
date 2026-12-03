@@ -32,8 +32,8 @@ class _StudentProfilePageState extends State<StudentProfilePage> {
     text: 'Teknik Informatika',
   );
 
-  String savedName = 'Devi Himawan Puspita';
-  String savedNim = '32602400013';
+  String savedName = 'Raafi PS';
+  String savedNim = '32602400100';
   String savedStudyProgram = 'Teknik Informatika';
 
   void saveProfile() {

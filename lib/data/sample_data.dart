@@ -87,9 +87,9 @@ class StudentProfile {
 }
 
 const StudentProfile sampleProfile = StudentProfile(
-  name: 'Devi Himawan Puspita',
-  nim: '32602400013',
+  name: 'Raafi PS',
+  nim: '32602400100',
   major: 'Teknik Informatika',
   semester: 'Semester 5',
-  email: 'devihmpsta@gmail.com',
+  email: 'raafiprawiras@gmail.com',
 );
