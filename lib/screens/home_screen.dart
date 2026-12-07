@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../data/sample_data.dart';
 import '../widgets/feature_card.dart';
+import 'bab4_answers_screen.dart';
+import 'bab5_answers_screen.dart';
+import 'preferences_screen.dart';
 import 'profile_screen.dart';
 import 'schedule_screen.dart';
 import 'task_screen.dart';
@@ -45,6 +48,33 @@ class HomeScreen extends StatelessWidget {
           context,
         ).push(MaterialPageRoute<void>(builder: (_) => const ProfileScreen())),
       ),
+      FeatureCard(
+        icon: Icons.tune,
+        title: 'Preferensi Belajar',
+        subtitle: 'Target harian & pengingat, data tersimpan permanen',
+        color: const Color(0xFF1565C0),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const PreferencesScreen()),
+        ),
+      ),
+      FeatureCard(
+        icon: Icons.menu_book_outlined,
+        title: 'Jawaban Bab 4',
+        subtitle: 'Cek pemahaman, analisis, dan evidence',
+        color: const Color(0xFF6A3FA0),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const Bab4AnswersScreen()),
+        ),
+      ),
+      FeatureCard(
+        icon: Icons.storage_outlined,
+        title: 'Jawaban Bab 5',
+        subtitle: 'State, async, persistence, dan evidence',
+        color: const Color(0xFF00695C),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const Bab5AnswersScreen()),
+        ),
+      ),
     ];
 
     // MEASURE (skala window): MediaQuery.sizeOf membaca ukuran window aplikasi.
@@ -79,7 +109,8 @@ class HomeScreen extends StatelessWidget {
                               crossAxisCount: 3,
                               crossAxisSpacing: 16,
                               mainAxisSpacing: 16,
-                              mainAxisExtent: 250,
+                              // 285 cukup untuk 3 baris subtitle; 250 memicu overflow.
+                              mainAxisExtent: 285,
                             ),
                         itemBuilder: (_, i) => cards[i],
                       ),

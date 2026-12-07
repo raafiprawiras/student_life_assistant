@@ -91,5 +91,5 @@ const StudentProfile sampleProfile = StudentProfile(
   nim: '32602400100',
   major: 'Teknik Informatika',
   semester: 'Semester 5',
-  email: 'raafiprawiras@gmail.com',
+  email: 'raafiprawiras@gmail.com',  
 );

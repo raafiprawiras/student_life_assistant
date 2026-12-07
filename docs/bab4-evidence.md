@@ -10,36 +10,39 @@
 ## Responsive test
 
 - Breakpoint: `700 px`.
-- Compact test: `400 px`; cards use vertical list.
-- Wide test: `1200 px`; cards use grid layout and content max width `1100 px`.
-- Layout decision uses `LayoutBuilder` constraints and `MediaQuery.sizeOf` window width.
+- Compact condition: lebar logis sekitar 411 px, kartu memakai `ListView` vertikal.
+- Wide condition: lebar logis 800 px, kartu memakai `GridView` tiga kolom.
+- Batas lebar konten: `1100 px` melalui `ConstrainedBox`.
+- Keputusan layout memakai `LayoutBuilder` (constraints lokal) dan `MediaQuery.sizeOf` (lebar window).
+- Keputusan breakpoint: di bawah 700 px tiga kartu berdampingan membuat teks terpotong dan kartu terlalu sempit; di atas 700 px ruang cukup untuk grid tiga kolom.
 
 ## Navigation and passing data
 
-- `Navigator.push` opens each feature screen with `MaterialPageRoute`.
-- Task and schedule list screens pass selected model object through detail-screen constructors.
-- `Navigator.pop` returns to previous route.
+- `Navigator.push` membuka setiap screen fitur melalui `MaterialPageRoute`.
+- Screen daftar mengirim objek model terpilih melalui constructor screen detail.
+- `Navigator.pop` dan tombol kembali Android mengembalikan pengguna ke route sebelumnya.
+- Detail menampilkan objek yang benar: "Kuis ERD dan Normalisasi" (tugas) dan "Pemrograman Mobile" (jadwal).
 
 ## Screenshot evidence
 
-- `bab4-home-compact.png` — emulator, 411 px logical width, compact list.
-- `bab4-home-wide.png` — emulator, resized to wide test dimensions.
-- `bab4-task-list.png` — task list.
-- `bab4-task-detail.png` — task detail.
-- `bab4-schedule-list.png` — schedule list.
-- `bab4-schedule-detail.png` — schedule detail.
-- `bab4-answers.png` — answer screen.
+Semua screenshot diambil dari emulator Android 16 (API 36).
 
-Profile screen code and navigation exist; separate profile screenshot was not captured.
+| File | Isi | Kondisi |
+|------|-----|---------|
+| `bab4-home-compact.png` | Dashboard compact | lebar 411 px, list vertikal |
+| `bab4-home-wide.png` | Dashboard wide | lebar 800 px, grid 3 kolom |
+| `bab4-task-list.png` | Daftar Tugas | - |
+| `bab4-task-detail.png` | Detail Tugas "Kuis ERD dan Normalisasi" | hasil passing data |
+| `bab4-schedule-list.png` | Daftar Jadwal | - |
+| `bab4-schedule-detail.png` | Detail Jadwal "Pemrograman Mobile" | hasil passing data |
+| `bab4-profile.png` | Profil mahasiswa | - |
+| `bab4-answers.png` | Jawaban Bab 4 | - |
 
 ## Verification
 
-- `flutter analyze`: passed, no issues.
-- `flutter test`: passed, 7 tests.
-- `flutter devices`: Android emulator `emulator-5554`, Android 16 API 36 available.
-- `flutter run -d emulator-5554 --debug`: APK built and installed successfully.
-- `flutter analyze` and `flutter test` rerun after screenshot capture: passed.
+- `flutter analyze`: `No issues found!`
+- `flutter test`: 6 test lulus.
+- `flutter build apk --debug`: berhasil.
+- Aplikasi terpasang dan berjalan pada emulator Android 16 (API 36).
 
-## Screenshot capture
-
-Screenshot files live beside this document.
+Catatan pengujian wide: emulator diubah dengan `adb shell wm size 1600x2400` dan `adb shell wm density 320`, menghasilkan lebar logis 800 px. Perubahan ukuran me-restart proses emulator, sehingga aplikasi dijalankan ulang sebelum screenshot.
