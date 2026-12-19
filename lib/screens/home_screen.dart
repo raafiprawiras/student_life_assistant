@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/sample_data.dart';
 import '../widgets/feature_card.dart';
-import 'bab4_answers_screen.dart';
-import 'bab5_answers_screen.dart';
+import 'external_tasks_screen.dart';
 import 'preferences_screen.dart';
 import 'profile_screen.dart';
 import 'schedule_screen.dart';
@@ -58,21 +57,12 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       FeatureCard(
-        icon: Icons.menu_book_outlined,
-        title: 'Jawaban Bab 4',
-        subtitle: 'Cek pemahaman, analisis, dan evidence',
-        color: const Color(0xFF6A3FA0),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const Bab4AnswersScreen()),
-        ),
-      ),
-      FeatureCard(
-        icon: Icons.storage_outlined,
-        title: 'Jawaban Bab 5',
-        subtitle: 'State, async, persistence, dan evidence',
+        icon: Icons.cloud_download_outlined,
+        title: 'External Task Feed',
+        subtitle: 'Data todo dari JSONPlaceholder via REST API',
         color: const Color(0xFF00695C),
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const Bab5AnswersScreen()),
+          MaterialPageRoute<void>(builder: (_) => const ExternalTasksScreen()),
         ),
       ),
     ];

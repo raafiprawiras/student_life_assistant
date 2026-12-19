@@ -62,16 +62,4 @@ void main() {
     expect(find.text('Detail Jadwal'), findsOneWidget);
     expect(find.text('Lab Komputer 2'), findsOneWidget);
   });
-
-  testWidgets('Home membuka jawaban Bab 4', (tester) async {
-    await tester.pumpWidget(const Step4App());
-    await tester.dragUntilVisible(
-      find.text('Jawaban Bab 4'),
-      find.byType(SingleChildScrollView),
-      const Offset(0, -300),
-    );
-    await tester.tap(find.text('Jawaban Bab 4'));
-    await tester.pumpAndSettle();
-    expect(find.text('4.20.1 · Cek Pemahaman'), findsOneWidget);
-  });
 }
